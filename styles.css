@@ -1,0 +1,261 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  background: linear-gradient(180deg, hsl(200, 80%, 65%) 0%, hsl(195, 85%, 75%) 100%);
+  overflow: hidden;
+}
+
+.scene {
+  position: relative;
+  width: 600px;
+  height: 500px;
+}
+
+.sun {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, hsl(45, 100%, 60%), hsl(40, 100%, 55%));
+  border-radius: 50%;
+  box-shadow:
+    0 0 30px 10px hsla(45, 100%, 60%, 0.5),
+    0 0 80px 30px hsla(45, 100%, 60%, 0.2);
+  z-index: 2;
+}
+
+.ray {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120px;
+  height: 4px;
+  background: linear-gradient(90deg, hsla(45, 100%, 65%, 0.8), transparent);
+  transform-origin: 0 50%;
+  border-radius: 2px;
+}
+
+.ray:nth-child(1) { transform: rotate(0deg); }
+.ray:nth-child(2) { transform: rotate(45deg); }
+.ray:nth-child(3) { transform: rotate(90deg); }
+.ray:nth-child(4) { transform: rotate(135deg); }
+.ray:nth-child(5) { transform: rotate(180deg); }
+.ray:nth-child(6) { transform: rotate(225deg); }
+.ray:nth-child(7) { transform: rotate(270deg); }
+.ray:nth-child(8) { transform: rotate(315deg); }
+
+.cloud {
+  position: absolute;
+  width: 120px;
+  height: 40px;
+  background: white;
+  border-radius: 40px;
+  z-index: 1;
+  opacity: 0.9;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 50px;
+  height: 50px;
+  top: -25px;
+  left: 20px;
+}
+
+.cloud::after {
+  width: 36px;
+  height: 36px;
+  top: -18px;
+  left: 58px;
+}
+
+.cloud-1 {
+  top: 60px;
+  left: 40px;
+}
+
+.cloud-2 {
+  top: 110px;
+  left: 250px;
+  transform: scale(0.75);
+}
+
+.water {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(180deg, hsl(200, 70%, 50%), hsl(210, 65%, 38%));
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 30px;
+  left: -50%;
+  border-radius: 50%;
+}
+
+.wave-1 {
+  top: -14px;
+  background: hsla(200, 70%, 58%, 0.6);
+  animation: wave-drift 6s ease-in-out infinite alternate;
+}
+
+.wave-2 {
+  top: 10px;
+  background: hsla(200, 60%, 48%, 0.5);
+  animation: wave-drift 8s ease-in-out infinite alternate-reverse;
+}
+
+.wave-3 {
+  top: 35px;
+  background: hsla(210, 55%, 42%, 0.4);
+  animation: wave-drift 7s ease-in-out infinite alternate;
+}
+
+@keyframes wave-drift {
+  0%   { transform: translateX(-3%); }
+  100% { transform: translateX(3%); }
+}
+
+.boat {
+  position: absolute;
+  bottom: 160px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  animation: bob 4s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+  25%      { transform: translateX(-50%) translateY(-6px) rotate(-1.5deg); }
+  50%      { transform: translateX(-50%) translateY(0) rotate(0deg); }
+  75%      { transform: translateX(-50%) translateY(-4px) rotate(1.5deg); }
+}
+
+.mast {
+  position: absolute;
+  width: 5px;
+  height: 170px;
+  background: hsl(30, 30%, 35%);
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  z-index: 2;
+}
+
+.sail-main {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 80px solid hsla(0, 0%, 100%, 0.95);
+  border-top: 150px solid transparent;
+  bottom: 50px;
+  left: calc(50% + 3px);
+  z-index: 1;
+  filter: drop-shadow(2px 2px 4px hsla(0, 0%, 0%, 0.1));
+}
+
+.sail-jib {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-right: 55px solid hsla(0, 0%, 98%, 0.9);
+  border-top: 110px solid transparent;
+  bottom: 90px;
+  right: calc(50% + 3px);
+  left: auto;
+  z-index: 1;
+  filter: drop-shadow(-1px 2px 3px hsla(0, 0%, 0%, 0.1));
+}
+
+.flag {
+  position: absolute;
+  bottom: 198px;
+  left: calc(50% + 3px);
+  width: 18px;
+  height: 12px;
+  background: hsl(0, 75%, 55%);
+  clip-path: polygon(0 0, 100% 30%, 0 100%);
+  z-index: 3;
+}
+
+.hull {
+  position: absolute;
+  width: 160px;
+  height: 40px;
+  background: linear-gradient(180deg, hsl(15, 65%, 45%), hsl(15, 60%, 35%));
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 5px 5px 50% 50%;
+  z-index: 2;
+}
+
+.hull::before {
+  content: '';
+  position: absolute;
+  width: 140px;
+  height: 4px;
+  background: hsl(45, 80%, 60%);
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.hull::after {
+  content: '';
+  position: absolute;
+  width: 140px;
+  height: 4px;
+  background: hsl(45, 80%, 60%);
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.water::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 140px;
+  background: linear-gradient(
+    180deg,
+    hsla(45, 80%, 65%, 0.15) 0%,
+    hsla(45, 80%, 65%, 0.08) 40%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  filter: blur(8px);
+  z-index: 1;
+}
